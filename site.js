@@ -29,12 +29,24 @@
   });
 })();
 
-// Autoplay every project video, not only videos currently on screen.
-// Muted + playsinline gives browsers the best chance of allowing autoplay.
+// Start muted, looping project videos when they become visible on screen.
+// Mobile browsers may block initial autoplay, so also retry on a normal page touch.
 (function(){
   const videos = Array.from(document.querySelectorAll('video'));
   if(!videos.length) return;
+  const isVisible = video => {
+    const rect = video.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.width > 0 && rect.height > 0;
+  };
   const start = video => {
+    if(!video.paused) return;
+    const attempt = video.play();
+    if(attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+  };
+  const startVisible = () => {
+    videos.forEach(video => { if(isVisible(video)) start(video); });
+  };
+  videos.forEach(video => {
     video.autoplay = true;
     video.muted = true;
     video.defaultMuted = true;
@@ -44,21 +56,26 @@
     video.setAttribute('muted', '');
     video.setAttribute('loop', '');
     video.setAttribute('playsinline', '');
-    if(!video.paused) return;
-    const attempt = video.play();
-    if(attempt && typeof attempt.catch === 'function'){
-      attempt.catch(() => {
-        // Some browser, battery, and data-saving settings block autoplay.
-        // Keep controls available as a fallback.
+    video.setAttribute('webkit-playsinline', '');
+    video.addEventListener('loadedmetadata', () => { if(isVisible(video)) start(video); });
+    video.addEventListener('canplay', () => { if(isVisible(video)) start(video); });
+  });
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) start(entry.target);
       });
-    }
-  };
-  videos.forEach(video => {
-    video.addEventListener('canplay', () => start(video));
-    start(video);
+    }, {rootMargin: '160px 0px', threshold: 0});
+    videos.forEach(video => observer.observe(video));
+  } else {
+    window.addEventListener('scroll', startVisible, {passive:true});
+  }
+  // A normal tap/scroll gesture can enable playback on phones that block initial autoplay.
+  ['touchstart','pointerdown','keydown'].forEach(eventName => {
+    document.addEventListener(eventName, startVisible, {capture:true, passive:true});
   });
-  window.addEventListener('pageshow', () => videos.forEach(start));
-  document.addEventListener('visibilitychange', () => {
-    if(!document.hidden) videos.forEach(start);
-  });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) startVisible(); });
+  window.addEventListener('pageshow', startVisible);
+  window.addEventListener('load', startVisible);
+  startVisible();
 })();
