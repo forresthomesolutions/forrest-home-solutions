@@ -1,0 +1,40 @@
+FORREST HOME SOLUTIONS — DECEMBER 2026 WEBSITE REBUILD
+
+Your colorful logo, red-tile-roof house painting before/after homepage,
+and 71 new project photos in the correct categories are part of this package.
+The old project gallery photos, along with recovered existing videos, are
+also included. The injury photo is intentionally not included.
+
+IMPORTANT: This package is intended as an update to the EXISTING
+GitHub repository: forresthomesolutions/forrest-home-solutions.
+DO NOT delete the repository or erase old files before uploading.
+
+Six older media files referenced on the website already exist at the
+ROOT of your existing repository, but were not available in the earlier
+website ZIP backups. This rebuilt site links to those EXISTING files:
+  nov-2026-before-after-1.jpg
+  nov-2026-before-after-2.jpg
+  nov-2026-before-after-3.jpg
+  nov-2026-project-1.mp4
+  nov-2026-project-2.mp4
+  vinyl-ceiling.mp4
+LEAVE these six files in place. They are not bundled in this ZIP.
+
+EASIEST RELIABLE UPLOAD: GitHub Desktop
+  1. Install/open GitHub Desktop and clone your EXISTING repository.
+  2. Make a backup or use GitHub's commit history as an undo point.
+  3. Extract this ZIP. Copy all its extracted CONTENTS (folders included)
+     into the ROOT of the cloned repository. Choose replace when asked.
+  4. Do not delete any existing files that are not in the ZIP.
+  5. Commit the changes and press Push origin.
+This method does not have the GitHub webpage's 100-files-per-upload limit.
+
+GITHUB WEBSITE METHOD (if you do not use GitHub Desktop):
+Use the two smaller ZIPs. Extract Part 1 and Part 2 separately.
+Upload each ZIP's CONTENTS, including nested folders, to the same repository.
+Do NOT upload ZIP files as ZIPs, or upload pictures as loose root files.
+Commit Part 1, then upload and commit Part 2. Do not delete existing files.
+The website may temporarily show missing new pictures until Part 2 is done.
+
+The ZIP has no outer wrapping folder. Keep the relative paths exactly.
+Site URL: https://forresthomesolutions.com

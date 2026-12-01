@@ -4,3 +4,27 @@
  const modal=document.querySelector('#lightbox');if(modal){const target=modal.querySelector('img');document.querySelectorAll('[data-large]').forEach(el=>el.addEventListener('click',()=>{target.src=el.dataset.large;target.alt=el.dataset.alt||'Expanded project image';modal.showModal();}));modal.querySelector('.close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});}
  const form=document.querySelector('#estimate-form');if(form){form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const fd=new FormData(form);const lines=['NEW ESTIMATE REQUEST',''];for(const [key,val] of fd.entries())lines.push(key+': '+val);lines.push('','Please attach any project photos before sending.');location.href='mailto:justin@forresthomesolutions.com?subject='+encodeURIComponent('Free Estimate Request - Forrest Home Solutions')+'&body='+encodeURIComponent(lines.join('\n'));});}
 })();
+
+// Older gallery image files may live at the repository root rather than gallery-photos/.
+// Keep them visible without forcing the customer to reorganize prior uploads.
+(function(){
+  const oldImgs=Array.from(document.querySelectorAll('img[src^="gallery-photos/"]'));
+  oldImgs.forEach(img=>{
+    if(img.getAttribute('src').includes('/updates/'))return;
+    let stage=0;
+    img.addEventListener('error',()=>{
+      if(stage===0){
+        stage=1;
+        const root=img.getAttribute('src').split('/').pop();
+        img.src=root;
+      }else{
+        const tile=img.closest('button.photo');
+        if(tile){tile.hidden=true;} else {img.hidden=true;}
+      }
+    });
+    img.addEventListener('load',()=>{
+      const tile=img.closest('button.photo');
+      if(tile)tile.dataset.large=img.getAttribute('src');
+    });
+  });
+})();
