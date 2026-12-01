@@ -29,27 +29,36 @@
   });
 })();
 
-// Autoplay visible project videos without requiring a click.
+// Autoplay every project video, not only videos currently on screen.
+// Muted + playsinline gives browsers the best chance of allowing autoplay.
 (function(){
-  const videos = Array.from(document.querySelectorAll('video[autoplay]'));
-  if(!videos.length)return;
+  const videos = Array.from(document.querySelectorAll('video'));
+  if(!videos.length) return;
   const start = video => {
+    video.autoplay = true;
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
+    video.setAttribute('autoplay', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('playsinline', '');
+    if(!video.paused) return;
     const attempt = video.play();
-    if(attempt && typeof attempt.catch === 'function') attempt.catch(()=>{});
-  };
-  if('IntersectionObserver' in window){
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting) start(entry.target);
-        else entry.target.pause();
+    if(attempt && typeof attempt.catch === 'function'){
+      attempt.catch(() => {
+        // Some browser, battery, and data-saving settings block autoplay.
+        // Keep controls available as a fallback.
       });
-    },{threshold:0.1});
-    videos.forEach(video=>observer.observe(video));
-  }else{
-    videos.forEach(start);
-  }
+    }
+  };
+  videos.forEach(video => {
+    video.addEventListener('canplay', () => start(video));
+    start(video);
+  });
+  window.addEventListener('pageshow', () => videos.forEach(start));
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden) videos.forEach(start);
+  });
 })();
