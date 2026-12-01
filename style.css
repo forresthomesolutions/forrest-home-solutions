@@ -39,3 +39,7 @@
 .category-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
 .gallery-video-heading{margin:24px 0 10px;font-size:1.15rem}
 @media(max-width:580px){.logo-link img{width:97vw;max-width:97vw}.brand-zone{padding:9px 3px}.hero-image{aspect-ratio:1/1.06;min-height:280px}.hero-image img{object-fit:contain}}
+
+/* Homepage hero video: keep entire project video visible at all screen sizes. */
+.hero-video video{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:#010408}
+.hero-video:after{display:none}
