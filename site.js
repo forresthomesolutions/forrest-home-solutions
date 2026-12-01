@@ -28,3 +28,28 @@
     });
   });
 })();
+
+// Autoplay visible project videos without requiring a click.
+(function(){
+  const videos = Array.from(document.querySelectorAll('video[autoplay]'));
+  if(!videos.length)return;
+  const start = video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    const attempt = video.play();
+    if(attempt && typeof attempt.catch === 'function') attempt.catch(()=>{});
+  };
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) start(entry.target);
+        else entry.target.pause();
+      });
+    },{threshold:0.1});
+    videos.forEach(video=>observer.observe(video));
+  }else{
+    videos.forEach(start);
+  }
+})();
