@@ -1,33 +1,18 @@
-FORREST HOME SOLUTIONS - UPDATED WEBSITE (DECEMBER 2026)
+FORREST HOME SOLUTIONS - WEBSITE UPDATE (DECEMBER 1, 2026)
 
-WHAT IS UPDATED
-- Original supplied color logo prominently displayed at the top on all pages.
-- Larger and more legible phone number in the top header, including on mobile.
-- Same dark design, layout, colors, business contact details and service pages.
-- Home page features a balanced mix of painting, flooring, kitchen and pool cage projects.
-- Our Work now categorizes the existing 40 project photos and 6 pool cage photos by service.
-- All pool cage photos are together in one restoration section.
-- Project videos remain linked to their existing locations.
-- SEO title/description improved and natural local service language retained.
+This package updates your existing GitHub Pages website.
 
-IMPORTANT: EXISTING MEDIA MUST BE RETAINED ON GITHUB
-This is a website UPDATE package, not a full archive of your existing GitHub repository.
-Your GitHub repository already contains gallery-photos/, videos/ and larger media files;
-this package does not duplicate them. DO NOT DELETE those folders or the media
-files already in your repository. The website pages reference them directly.
+CHANGES:
+* Homepage kitchen/backsplash feature replaced with the red-tile-roof house exterior painting before-and-after (IMG_3435).
+* New colorful tropical transparent logo appears significantly larger across the website; larger phone/contact area.
+* 20 new painting, 16 new flooring, 9 new drywall, 8 new cabinet, and 18 new exterior cleaning photos added to their respective existing gallery categories.
+* 4 project videos added in the corresponding categories.
+* The head injury photo IMG_4760.jpeg is EXCLUDED and does not appear in this archive.
+* Existing handyman gallery and existing site style retained.
 
-UPLOAD IN WINDOWS
-1) Keep the existing ZIP backup of your GitHub repository.
-2) Extract this ZIP. Open the EXTRACTED folder.
-3) Sign into your forresthomesolutions GitHub repository.
-4) Click Add file > Upload files on the MAIN branch.
-5) Select ALL of the files AND the assets folder INSIDE the extracted folder
-   (Ctrl+A) and drag to GitHub's upload drop area.
-6) Confirm the upload lists index.html, gallery.html, style.css,
-   original-logo.jpg, site.js and assets/pool-cage files.
-7) Commit directly to main to replace matching files.
-8) The existing gallery-photos/ and videos/ folders must stay untouched.
-9) Visit https://forresthomesolutions.com/ and review on mobile and desktop.
+IMPORTANT UPLOAD NOTE:
+The earlier ZIP you used did not contain the older gallery-photos and videos folders referenced by its HTML. These are already expected to exist in your GitHub repository. When uploading this update, ADD/REPLACE the included files without deleting existing repository content, especially gallery-photos/, videos/, and existing project media. If those legacy folders do not exist in GitHub, ask for a complete backup before deleting anything.
 
-If GitHub complains of an individual file conflict or fails to upload a folder,
-stop and resolve before committing. Never mass-delete old media.
+To publish: unzip this archive on your computer, open your existing website's GitHub repository, upload all extracted CONTENTS to the repository root (including the gallery-photos/updates and videos/updates subfolders), and commit. Your live site changes after GitHub Pages deploys. Check homepage logo, painting before-and-after, gallery categories and videos once deployed.
+
+Do not upload the ZIP itself to GitHub Pages expecting it to extract automatically. Upload the extracted contents.
