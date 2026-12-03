@@ -1,0 +1,101 @@
+name: Import 52 Painting Photos
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'forrest-painting-52.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Add painting gallery photos
+        run: |
+          python3 - <<'PY'
+          import html as html_module
+          import json
+          import re
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          archive = Path("forrest-painting-52.zip")
+          if not archive.exists():
+              print("No photo package at repository root; nothing to import.")
+              sys.exit(0)
+
+          gallery_path = Path("gallery.html")
+          gallery = gallery_path.read_text(encoding="utf-8")
+          collection_start = gallery.index('<section class="section gallery-section" id="painting">')
+          collection_end = gallery.index("</section>", collection_start) + len("</section>")
+          collection = gallery[collection_start:collection_end]
+          grid_marker = '<div class="photo-grid gallery-category-grid">'
+          grid_start = collection.index(grid_marker)
+          grid_close = collection.index("</div>", grid_start)
+
+          photo_markup = []
+          with zipfile.ZipFile(archive) as uploaded:
+              manifest = json.loads(uploaded.read("manifest.json").decode("utf-8"))
+              photos = manifest["photos"]
+              if len(photos) != 52 or len({item["path"] for item in photos}) != 52:
+                  raise ValueError("The photo package must contain 52 distinct images.")
+              for photo in photos:
+                  path = photo["path"]
+                  target = Path(path)
+                  if (not path.startswith("gallery-photos/painting-2026-12/")
+                          or target.suffix.lower() != ".webp"
+                          or ".." in target.parts):
+                      raise ValueError("Unexpected photo path: " + path)
+                  data = uploaded.read(path)
+                  if len(data) < 1000 or not data.startswith(b"RIFF") or data[8:12] != b"WEBP":
+                      raise ValueError("Invalid WebP photo: " + path)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  alt = html_module.escape(photo["alt"], quote=True)
+                  src = html_module.escape(path, quote=True)
+                  photo_markup.append(
+                      f'<button aria-label="Enlarge {alt}" class="photo" data-alt="{alt}" '
+                      f'data-large="{src}" type="button"><img alt="{alt}" decoding="async" '
+                      f'loading="lazy" src="{src}"/><span>{alt}</span></button>'
+                  )
+
+          marker_start = "<!-- BEGIN IMPORTED PAINTING PHOTOS DEC 2026 -->"
+          marker_end = "<!-- END IMPORTED PAINTING PHOTOS DEC 2026 -->"
+          addition = "\n" + marker_start + "\n" + "\n".join(photo_markup) + "\n" + marker_end + "\n"
+          if marker_start in collection:
+              collection = re.sub(
+                  re.escape(marker_start) + r".*?" + re.escape(marker_end),
+                  lambda _: addition.strip(),
+                  collection,
+                  flags=re.S,
+              )
+          else:
+              collection = collection[:grid_close] + addition + collection[grid_close:]
+          gallery = gallery[:collection_start] + collection + gallery[collection_end:]
+          assert gallery.count(marker_start) == 1
+          assert gallery.count("gallery-photos/painting-2026-12/") == 104
+          gallery_path.write_text(gallery, encoding="utf-8")
+          archive.unlink()
+          print("Imported and linked 52 photos in the existing Painting gallery.")
+          PY
+
+      - name: Commit published image files and gallery changes
+        run: |
+          if test -f forrest-painting-52.zip; then
+            echo "No import occurred."
+            exit 0
+          fi
+          git add -A -- gallery.html gallery-photos/painting-2026-12 forrest-painting-52.zip
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish 52 Painting gallery project photos'
+            git push origin HEAD:main
+          fi
