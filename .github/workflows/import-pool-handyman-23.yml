@@ -1,0 +1,40 @@
+name: Import 23 Pool Cage and Handyman Photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'forrest-pool-handyman-23.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-gallery-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import and link 23 photos in the correct galleries
+        run: python3 scripts/import_pool_handyman_23.py
+
+      - name: Commit the new photos and gallery links
+        run: |
+          if test -f forrest-pool-handyman-23.zip; then
+            echo "Photo ZIP not uploaded; no changes to publish."
+            exit 0
+          fi
+          git add -A -- gallery.html handyman.html pool-cages.html \
+            gallery-photos/updates/pool-cages/dec-2026 \
+            gallery-photos/updates/handyman/dec-2026 \
+            forrest-pool-handyman-23.zip
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Publish 13 Pool Cage and 10 Handyman project photos'
+            git push origin HEAD:main
+          fi
