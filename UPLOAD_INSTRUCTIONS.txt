@@ -1,0 +1,16 @@
+FORREST HOME SOLUTIONS - POOL CAGE UPDATE
+
+The website gallery and pool-cages.html pages have been prepared to reference these exact filenames.
+
+Upload the following 3 media files to your existing GitHub repository
+forresthomesolutions/forrest-home-solutions on branch main. Preserve folders:
+
+assets/pool-cage/pool-cage-restoration-before-after-dec-2026.webp
+assets/pool-cage/pool-cage-restoration-before-after-dec-2026-thumb.webp
+videos/pool-cage-restoration-before-after-dec-2026.mp4
+
+Do not upload the ZIP itself to GitHub; unzip first. Keep the current site files and all existing media intact. These 3 files are additions only.
+
+When uploaded, view:
+https://forresthomesolutions.com/gallery.html#pool-cages
+https://forresthomesolutions.com/pool-cages.html
