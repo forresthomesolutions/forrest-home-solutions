@@ -14,7 +14,7 @@
 .topline .top-phone a:hover{color:#fff}
 .brand-zone{padding:18px 14px 16px}
 .logo-link{min-height:0;max-width:100%}
-.logo-link img{width:min(720px,94vw);max-width:100%;height:auto;max-height:none;object-fit:contain;background:white;border:2px solid #3d83a1;border-radius:14px;box-shadow:0 15px 48px #0007}
+.logo-link img{width:min(720px,94vw);max-width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
 .brand-slogan{font-size:clamp(.7rem,1.2vw,.87rem);letter-spacing:.2em;margin-top:12px}
 .nav-links a{font-size:.95rem}
 .gallery-jumps{display:flex;gap:10px;flex-wrap:wrap}
